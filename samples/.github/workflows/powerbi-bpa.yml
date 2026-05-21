@@ -1,0 +1,30 @@
+name: Power BI - Best Practice Analyzer
+
+on:
+  pull_request:
+    paths:
+      - '**/*.tmdl'
+      - '**/*.SemanticModel/**'
+
+jobs:
+  bpa:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Tabular Editor 2 (portable, free)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest `
+            -Uri "https://github.com/TabularEditor/TabularEditor/releases/latest/download/TabularEditor.Portable.zip" `
+            -OutFile te2.zip
+          Expand-Archive te2.zip -DestinationPath te2
+
+      - name: Run Best Practice Analyzer
+        shell: pwsh
+        run: |
+          $model = Get-ChildItem -Recurse -Filter "*.SemanticModel" | Select-Object -First 1
+          if (-not $model) { Write-Host "No semantic model found"; exit 0 }
+          ./te2/TabularEditor.exe "$($model.FullName)" `
+            -A "https://raw.githubusercontent.com/microsoft/Analysis-Services/master/BestPracticeRules/BPARules.json" `
+            -V

@@ -1,0 +1,18 @@
+# Power BI Project (PBIP) — machine-local state
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+
+# Power BI Desktop artefacts not meant for source control
+*.pbix
+*.pbit
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build / temp
+*.log
+*.tmp

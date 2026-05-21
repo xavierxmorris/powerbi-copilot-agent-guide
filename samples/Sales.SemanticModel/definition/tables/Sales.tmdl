@@ -1,0 +1,53 @@
+table Sales
+	description: Atomic sales facts at order-line grain. One row per order line.
+
+	measure Sales_TotalRevenue =
+			SUMX (
+				Sales,
+				Sales[Quantity] * Sales[UnitPrice]
+			)
+		formatString: \$#,0.00
+		displayFolder: KPIs\Revenue
+		description: Gross revenue including discounts but excluding tax. Used as the base for all revenue KPIs.
+
+	measure Sales_RevenueYoY =
+			VAR _curr = [Sales_TotalRevenue]
+			VAR _prev =
+				CALCULATE (
+					[Sales_TotalRevenue],
+					SAMEPERIODLASTYEAR ( 'Date'[Date] )
+				)
+			RETURN
+				DIVIDE ( _curr - _prev, _prev )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: KPIs\Revenue
+		description: Year-over-year revenue growth versus the same period last year. Requires the Date table to be marked as a date table.
+
+	column OrderId
+		dataType: string
+		summarizeBy: none
+		sourceColumn: OrderId
+		description: Source order identifier from the OMS system.
+
+	column Quantity
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: Quantity
+		description: Units sold on this order line.
+
+	column UnitPrice
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: UnitPrice
+		description: Per-unit price at time of sale, in trading currency.
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database("server", "db"),
+					Sales = Source{[Schema="dbo",Item="Sales"]}[Data]
+				in
+					Sales
+
+	annotation PBI_ResultType = Table
