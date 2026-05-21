@@ -99,16 +99,15 @@ Without these, you'll get binary `model.bim` (TMSL JSON) and a monolithic `repor
 - Requires workspace **Admin/Member** + Git provider permissions.
 - Only **cloud** Git providers: Azure DevOps, GitHub.com, GitHub Enterprise Cloud. Self-hosted GHES is not supported.
 - Cross-tenant and some sovereign cloud scenarios have limits.
-- Conflicts often must be resolved in the Fabric UI, not VS Code.
+- Conflicts can be resolved in the Fabric Source-control UI (Accept incoming / Keep current) or on the Git side by creating a branch and merging — see Microsoft Learn "Resolve conflict in Git".
 
 ### Repository hygiene — `.gitignore`
 Always exclude:
 ```
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
-**/.pbi/editorSettings.json
 ```
-These contain machine-local state and refresh cache.
+These contain machine-local state and refresh cache. Note: `.pbi/editorSettings.json` is **shared** editor settings — commit it.
 
 ### Security
 - PBIR JSON may capture **slicer values, filter conditions, and example data** — review before pushing to a public or shared repo.

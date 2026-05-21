@@ -1,7 +1,7 @@
 # Power BI Project (PBIP) — machine-local state
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
-**/.pbi/editorSettings.json
+# Note: .pbi/editorSettings.json is shared editor settings (commit it).
 
 # Power BI Desktop artefacts not meant for source control
 *.pbix

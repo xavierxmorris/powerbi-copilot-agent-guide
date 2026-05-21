@@ -27,4 +27,4 @@ jobs:
           if (-not $model) { Write-Host "No semantic model found"; exit 0 }
           ./te2/TabularEditor.exe "$($model.FullName)" `
             -A "https://raw.githubusercontent.com/microsoft/Analysis-Services/master/BestPracticeRules/BPARules.json" `
-            -V
+            -G

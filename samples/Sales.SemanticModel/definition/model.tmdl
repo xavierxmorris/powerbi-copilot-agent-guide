@@ -8,5 +8,3 @@ model Model
 
 	annotation PBI_TimeIntelligenceEnabled = 1
 	annotation PBI_ProTooling = ["DevMode", "TMDL_Editor"]
-
-ref table Sales

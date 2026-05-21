@@ -6,7 +6,7 @@ table Sales
 				Sales,
 				Sales[Quantity] * Sales[UnitPrice]
 			)
-		formatString: \$#,0.00
+		formatString: "$#,0.00"
 		displayFolder: KPIs\Revenue
 		description: Gross revenue including discounts but excluding tax. Used as the base for all revenue KPIs.
 
